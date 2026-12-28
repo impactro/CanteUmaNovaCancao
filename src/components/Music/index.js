@@ -78,6 +78,7 @@ export default function Music({ route, navigation }) {
     const modalizeRef = useRef(null);
     const menuModalRef = useRef(null);
     const wasPlayingBeforeSeek = useRef(false);
+    const lockScreenControlsRequested = useRef(false);
     const musicPlayTracker = useRef(
         new musicPlayAnalyticsCore.MusicPlayExecutionTracker()
     );
@@ -143,7 +144,12 @@ export default function Music({ route, navigation }) {
         screenLifecycle.beginLeaving({
             closeMenu: () => menuModalRef.current?.close(),
             closePlayer: () => modalizeRef.current?.close(),
-            clearLockScreenControls: () => player.clearLockScreenControls()
+            clearLockScreenControls: () => {
+                if (lockScreenControlsRequested.current) {
+                    lockScreenControlsRequested.current = false;
+                    player.clearLockScreenControls();
+                }
+            }
         });
     }), [navigation, player, screenLifecycle]);
 
@@ -213,6 +219,7 @@ export default function Music({ route, navigation }) {
                 showSeekForward: true
             }
         );
+        lockScreenControlsRequested.current = true;
     };
 
     const playOrPause = async () => {
