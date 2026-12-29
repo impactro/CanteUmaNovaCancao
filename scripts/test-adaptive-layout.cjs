@@ -89,10 +89,7 @@ if (fs.existsSync(androidManifestPath)) {
 
 const responsiveSources = [
     'src/routes/router.js',
-    'src/components/Music/index.js',
-    'src/pages/Lyrics/index.js',
-    'src/pages/Cipher/index.js',
-    'src/pages/Search/index.js'
+    'src/components/Music/index.js'
 ];
 
 for (const relativePath of responsiveSources) {
@@ -109,12 +106,22 @@ for (const relativePath of responsiveSources) {
     );
 }
 
+for (const page of ['Lyrics', 'Cipher', 'Search']) {
+    const source = fs.readFileSync(path.join(projectRoot, 'src/pages', page, 'index.js'), 'utf8');
+    assert.doesNotMatch(source, /useWindowDimensions|widthScreen|<InfoMusic\s+width=/);
+}
+
+const catalogStyle = fs.readFileSync(path.join(projectRoot, 'src/style/LyricsStyle.js'), 'utf8');
+assert.match(catalogStyle, /export const List = styled\.View`\s*width: 100%;/);
+assert.match(catalogStyle, /export const InfoMusic = styled\.View`\s*flex: 1;\s*min-width: 0;/);
+
 const musicSource = fs.readFileSync(
     path.join(projectRoot, 'src', 'components', 'Music', 'index.js'),
     'utf8'
 );
 assert.match(musicSource, /navigation\.setParams/);
 assert.match(musicSource, /<WideMusicCatalog/);
+assert.match(musicSource, /rootStyle=\{\{ bottom \}\}/);
 assert.doesNotMatch(musicSource, /key=\{adaptiveLayout\.(?:mode|isWide)\}/);
 
 const routerSource = fs.readFileSync(

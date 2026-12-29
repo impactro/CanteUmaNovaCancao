@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { View, FlatList, TouchableOpacity, Image, Keyboard, TouchableWithoutFeedback, Text, Pressable, useWindowDimensions } from "react-native";
+import { View, FlatList, TouchableOpacity, Image, Keyboard, TouchableWithoutFeedback, Text, Pressable } from "react-native";
 import { Container, ListView, SearchButton, SearchInput, styles } from "../../style/SearchStyle";
 import { Author, ButtonTitle, Kids, Title } from "../../../style";
 import { InfoMusic, List } from "../../style/LyricsStyle";
@@ -15,7 +15,6 @@ import MusicContentIndicators from '../../components/MusicContentIndicators';
 import musicContentCore from '../../service/musicContentCore.cjs';
 
 export default function Search({ navigation }) {
-    const { width } = useWindowDimensions();
     const { show } = useToast();
 
     const {
@@ -33,8 +32,6 @@ export default function Search({ navigation }) {
         'caminhos': require('../../assets/caminhos.png'),
         'undefined': require('../../assets/cunc.png')
     }
-
-    const widthScreen = Math.max(width - 15, 0);
 
     const [textValue, setTextValue] = useState('');
     const [dataMusic, setDataMusic] = useState([]);
@@ -100,12 +97,12 @@ export default function Search({ navigation }) {
             accessibilityLabel={`Abrir ${formatNameMusic(item)}. ${musicContentCore.getAccessibilityLabel(item.music)}`}
             accessibilityHint="Abre os detalhes da música"
         >
-            <List width={widthScreen}>
+            <List>
                 <Image
                     source={data[item.album]}
                     style={{ width: 45, height: 45, borderRadius: 8, marginRight: 10 }}
                 />
-                <InfoMusic width={widthScreen}>
+                <InfoMusic>
                     <View style={{ flex: 1, minWidth: 0, paddingRight: 8 }}>
                         <Title numberOfLines={1}>{formatNameMusic(item)}</Title>
                         <Author numberOfLines={1}>{item.author}</Author>

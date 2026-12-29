@@ -1,125 +1,89 @@
-import React, { useRef } from "react";
-import { Linking, Pressable, ScrollView, Share } from "react-native";
-import { AboutButton, Actions, BrandImage, Container, Description, VersionApp, Wrapper } from "../../style/AboutStyle";
-import { OsDevice, typeDevice } from "../../utils";
-import { B, ButtonTitle } from "../../../style";
-import appInfo from "../../../app.json";
+import React from "react";
+import { ScrollView, Share } from "react-native";
+import { AboutButton, Actions, Container, Wrapper } from "../../style/AboutStyle";
+import { typeDevice } from "../../utils";
+import { ButtonTitle } from "../../../style";
 import * as WebBrowser from 'expo-web-browser';
-import * as Haptics from 'expo-haptics';
-import qs from 'qs';
 import { useToast } from "react-native-toast-notifications";
-import { APP_MAINTAINER_NAME, SUPPORT_CONTACT_EMAIL } from '../../config/legal';
 
 export default function About({ navigation }) {
     const { show } = useToast();
-    const specialPageCounter = useRef(0);
 
     const share = async () => {
+        if (!typeDevice.mobile()) {
+            return;
+        }
+
         try {
-            if (typeDevice.mobile()) {
-                const linkShare =
-                    'Venha e Cante Uma Nova Canção com a gente!!' +
-                    `${typeDevice.Android()
-                        ? '\n\n https://play.google.com/store/apps/details?id=br.org.icoc.novacancao'
-                        : ''
-                    }`;
-                await Share.share({
-                    message: linkShare,
-                    url: 'https://apple.com/br',
-                    title: 'Cante Uma Nova Canção'
-                });
-                // if (result.action === Share.sharedAction) {
-                //     if (result.activityType) {
-                //         // shared with activity type of result.activityType
-                //     } else {
-                //         // shared
-                //     }
-                // } else if (result.action === Share.dismissedAction) {
-                //     // dismissed
-                // }
-                return;
-            }
+            const linkShare =
+                'Venha e Cante Uma Nova Canção com a gente!!' +
+                (typeDevice.Android()
+                    ? '\n\n https://play.google.com/store/apps/details?id=br.org.icoc.novacancao'
+                    : '');
+
+            await Share.share({
+                message: linkShare,
+                url: 'https://apple.com/br',
+                title: 'Cante Uma Nova Canção',
+            });
         } catch (error) {
             alert(error.message);
         }
-    }
+    };
 
-    const goToWebsite = async () => {
-        await WebBrowser.openBrowserAsync('https://crania.ia.br/');
-    }
-
-    const goToSpecialPage = async () => {
-        specialPageCounter.current += 1;
-
-        if (specialPageCounter.current >= 10) {
-            navigation.navigate('SpecialPage');
-            specialPageCounter.current = 0;
-        }
-
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    }
-
-    const goTo = (screen) => {
-        navigation.navigate(screen);
-    }
-
-    async function sendEmail() {
+    const openExternalLink = async url => {
         try {
-            const to = SUPPORT_CONTACT_EMAIL;
-
-            const query = qs.stringify({
-                subject: 'Cante Uma Nova Canção',
-                body: '',
-                cc: '',
-                bcc: ''
-            });
-
-            let url = `mailto:${to}?${query}`;
-
-            const canOpen = await Linking.canOpenURL(url);
-
-            if (!canOpen) {
-                show('Não foi possível abrir o seu app de email', { type: 'danger' });
-                return;
-            }
-
-            return Linking.openURL(url);
-
-        } catch (error) {
-            show('Ops! Houve um erro ao abrir o seu app de email', { type: 'danger' });
+            await WebBrowser.openBrowserAsync(url);
+        } catch {
+            show('Não foi possível abrir o link.', { type: 'danger' });
         }
-    }
+    };
 
     const actions = [
-        { title: 'Compartilhe', onPress: share, hint: 'Abre as opções de compartilhamento' },
-        { title: 'Conheça a CrânIA', onPress: goToWebsite, hint: 'Abre o site da CrânIA' },
-        { title: 'Contato', onPress: sendEmail, hint: 'Abre seu aplicativo de email' },
-        { title: 'Termos de Uso', onPress: () => goTo('TermsOfUse'), hint: 'Abre os termos de uso' },
-        { title: 'Políticas de Privacidade', onPress: () => goTo('PrivacyPolicy'), hint: 'Abre a política de privacidade' },
+        {
+            title: 'Assista à história do app',
+            url: 'https://www.youtube.com/watch?v=EQTXg0NoKM4',
+            hint: 'Abre o vídeo sobre a retomada do Cante Uma Nova Canção no YouTube',
+            featured: true,
+        },
+        {
+            title: 'Mentoria em Inteligência Artificial',
+            url: 'https://crania.ia.br/mentoria',
+            hint: 'Abre a página da mentoria no site da CrânIA',
+        },
+        {
+            title: 'Libertária em Código',
+            url: 'https://www.youtube.com/@Cr%C3%A2nia-IA',
+            hint: 'Abre o canal da CrânIA no YouTube',
+        },
+        {
+            title: 'Compartilhe o app',
+            onPress: share,
+            hint: 'Abre as opções de compartilhamento',
+        },
+        {
+            title: 'Termos de Uso',
+            onPress: () => navigation.navigate('TermsOfUse'),
+            hint: 'Abre os termos de uso',
+        },
+        {
+            title: 'Política de Privacidade',
+            onPress: () => navigation.navigate('PrivacyPolicy'),
+            hint: 'Abre a política de privacidade',
+        },
     ];
 
     return (
         <Container>
             <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
                 <Wrapper>
-                    <BrandImage
-                        source={require('../../assets/top_logo.png')}
-                        resizeMode="contain"
-                        accessible
-                        accessibilityLabel="Cante Uma Nova Canção"
-                    />
-                    <Description>
-                        Seja bem-vindo ao app Cante Uma Nova Canção.{"\n\n"}
-                        Estamos muito felizes em ter você por aqui para adorarmos juntos o nosso Deus 😊 {"\n\n"}
-                        Redesenvolvido por CrânIA EcoSystem e mantido por Fábio Souza, o aplicativo preserva sua história enquanto continua evoluindo. Esperamos que você tenha uma ótima experiência e contamos com seu feedback!
-                    </Description>
-
                     <Actions>
                         {actions.map(action => (
                             <AboutButton
                                 key={action.title}
-                                onPress={action.onPress}
-                                accessibilityRole="button"
+                                $featured={action.featured}
+                                onPress={action.url ? () => openExternalLink(action.url) : action.onPress}
+                                accessibilityRole={action.url ? 'link' : 'button'}
                                 accessibilityLabel={action.title}
                                 accessibilityHint={action.hint}
                                 style={({ pressed }) => ({
@@ -131,23 +95,8 @@ export default function About({ navigation }) {
                             </AboutButton>
                         ))}
                     </Actions>
-
-                    <Pressable
-                        onLongPress={goToSpecialPage}
-                        accessibilityRole="text"
-                        accessibilityLabel={`Versão ${appInfo.expo.version}. Redesenvolvido por CrânIA EcoSystem. Mantido por ${APP_MAINTAINER_NAME}.`}
-                    >
-                        <VersionApp>
-                            Versão: <B>{appInfo.expo.version}</B> {"\n"}
-                            OS: <B>{OsDevice()}</B>{"\n"}
-                            Redesenvolvido por: <B>CrânIA EcoSystem</B>{"\n"}
-                            Mantido por: <B>{APP_MAINTAINER_NAME}</B>{"\n"}
-                            Site: <B>crania.ia.br</B>
-                            {/* <Text style={{fontSize: 30}}>🎧</Text> */}
-                        </VersionApp>
-                    </Pressable>
                 </Wrapper>
-            </ScrollView >
+            </ScrollView>
         </Container>
     );
 }

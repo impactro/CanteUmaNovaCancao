@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { Image, TouchableOpacity, useWindowDimensions, View, VirtualizedList } from 'react-native';
+import { Image, TouchableOpacity, View, VirtualizedList } from 'react-native';
 import { Container, InfoMusic, List, Wrapper } from '../../style/LyricsStyle';
 import { Author, Kids, Title } from '../../../style';
 // import mockMusicData from '../../utils/mockMusicData.json';
@@ -11,7 +11,6 @@ import MusicContentIndicators from '../../components/MusicContentIndicators';
 import musicContentCore from '../../service/musicContentCore.cjs';
 
 export default function Cipher({ navigation }) {
-    const { width } = useWindowDimensions();
     const {
         allCiphers,
         refreshing,
@@ -46,8 +45,6 @@ export default function Cipher({ navigation }) {
         );
     }
 
-    const widthScreen = Math.max(width - 10, 0);
-
     const data = {
         'sonho': require('../../assets/o_sonho.png'),
         'caminhos': require('../../assets/caminhos.png'),
@@ -71,7 +68,7 @@ export default function Cipher({ navigation }) {
                         source={data[item.album]}
                         style={{ width: 45, height: 45, borderRadius: 8, marginRight: 10 }}
                     />
-                    <InfoMusic width={widthScreen}>
+                    <InfoMusic>
                         <View style={{ flex: 1, minWidth: 0, paddingRight: 8 }}>
                             <Title numberOfLines={1}>{formatNameMusic(item)}</Title>
                             <Author numberOfLines={1}>{item.author}</Author>

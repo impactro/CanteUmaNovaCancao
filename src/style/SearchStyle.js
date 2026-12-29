@@ -32,7 +32,7 @@ export const SearchButton = styled.Pressable`
 export const ListView = styled.View`
     width: 100%;
     flex: 1;
-    align-items: center;
+    align-items: stretch;
 `;
 
 export const styles = StyleSheet.create({

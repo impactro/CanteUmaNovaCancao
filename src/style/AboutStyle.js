@@ -13,27 +13,10 @@ export const Wrapper = styled.View`
     padding: 24px 20px 36px;
 `;
 
-export const BrandImage = styled.Image`
-    width: 176px;
-    height: 176px;
-    margin-bottom: 8px;
-`;
-
-export const Description = styled.Text`
-    width: 100%;
-    margin-bottom: 24px;
-    text-align: left;
-    padding: 20px;
-    font-size: 16px;
-    line-height: 24px;
-    color: ${props => props.theme.color};
-    background-color: ${props => props.theme.modalColor};
-    border-radius: 20px;
-`;
-
 export const Actions = styled.View`
     width: 100%;
-    max-width: 420px;
+    max-width: 480px;
+    margin-bottom: 12px;
 `;
 
 export const AboutButton = styled.Pressable`
@@ -43,8 +26,9 @@ export const AboutButton = styled.Pressable`
     justify-content: center;
     border-radius: 16px;
     padding: 12px 20px;
-    margin-bottom: 12px;
-    background-color: ${props => props.theme.colors.primary};
+    margin-bottom: 8px;
+    background-color: ${props => props.$featured ? props.theme.colors.primary : props.theme.colors.card};
+    border: 1px solid ${props => props.$featured ? 'transparent' : props.theme.colors.border};
 `;
 
 export const ContainerModal = styled.View`
@@ -75,16 +59,4 @@ export const ModalContent = styled.View`
     display: flex;
     align-items: stretch;
     flex-direction: column;
-`;
-
-export const VersionApp = styled.Text`
-    width: 100%;
-    color: #ffff;
-    text-align: center;
-    line-height: 21px;
-    padding: 18px;
-    margin-top: 36px;
-    background-color: #3B3B3B;
-    border-radius: 16px;
-    overflow: hidden;
 `;

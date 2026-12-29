@@ -14,9 +14,8 @@ const filterStyle = read('src/style/FilterStyle.js');
 const lyrics = read('src/pages/Lyrics/index.js');
 
 assert.match(about, /actions\.map/);
-assert.match(about, /accessibilityRole="button"/);
+assert.match(about, /accessibilityRole=\{action\.url \? 'link' : 'button'\}/);
 assert.match(about, /accessibilityHint=/);
-assert.match(about, /useRef\(0\)/);
 assert.match(aboutStyle, /max-width: 680px/);
 assert.match(aboutStyle, /min-height: 48px/);
 assert.doesNotMatch(aboutStyle, /width: 160px/);

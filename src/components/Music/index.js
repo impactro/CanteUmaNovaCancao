@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { Entypo, Ionicons, MaterialIcons, FontAwesome5 } from '@expo/vector-icons';
 import { Modalize } from 'react-native-modalize';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
     setAudioModeAsync,
     useAudioPlayer,
@@ -60,6 +61,7 @@ import WideMusicCatalog from '../WideMusicCatalog';
 
 export default function Music({ route, navigation }) {
     const { width } = useWindowDimensions();
+    const { bottom } = useSafeAreaInsets();
     const adaptiveLayout = adaptiveLayoutCore.getAdaptiveLayout(width);
     const {
         musicTxt,
@@ -194,6 +196,7 @@ export default function Music({ route, navigation }) {
     const progress = playerStatus.currentTime || 0;
     const duration = playerStatus.duration || 0;
     const typeIcon = playerStatus.playing ? 'pause' : 'play';
+    const playbackLabel = playerStatus.playing ? 'Pausar' : 'Reproduzir';
 
     useEffect(() => {
         if (
@@ -570,6 +573,7 @@ export default function Music({ route, navigation }) {
                 <Modalize
                     ref={modalizeRef}
                     alwaysOpen={60}
+                    rootStyle={{ bottom }}
                     modalHeight={445}
                     avoidKeyboardLikeIOS
                     velocity={100}
@@ -620,7 +624,12 @@ export default function Music({ route, navigation }) {
                                         </WrapperMusicName>
                                     </ContentMusicName>
                                 </Pressable>
-                                <TouchableOpacity onPress={playOrPause} style={style.playOrPause}>
+                                <TouchableOpacity
+                                    onPress={playOrPause}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={playbackLabel}
+                                    style={style.playOrPause}
+                                >
                                     <FontAwesome5 name={typeIcon} size={20} color="#fff" />
                                 </TouchableOpacity>
                             </WarpperMiniPlayer>
@@ -672,6 +681,8 @@ export default function Music({ route, navigation }) {
 
                                     <TouchableOpacity
                                         onPress={playOrPause}
+                                        accessibilityRole="button"
+                                        accessibilityLabel={playbackLabel}
                                         style={[
                                             style.playAndPause,
                                             { paddingLeft: typeIcon === 'play' ? 3.5 : 0 }

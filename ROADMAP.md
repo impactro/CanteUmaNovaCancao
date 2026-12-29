@@ -34,9 +34,14 @@ Estados utilizados:
 - `Entregue`: incluído em uma versão publicada;
 - `Adiado`: preservado no backlog, mas fora dos ciclos atuais.
 
-## Base atual — candidata 3.3.50 (`versionCode 50`)
+## Versão 3.3.50 (`versionCode 50`)
 
-A candidata atual recompõe a base técnica do aplicativo:
+A versão está disponível na trilha de teste interno. Na última verificação,
+o lançamento em produção e a declaração de Segurança dos dados estavam em
+análise no Google Play. A [política de privacidade atualizada](https://hub.crania.ia.br/privacidade/cante-uma-nova-cancao)
+já está publicada.
+
+A versão recompõe a base técnica do aplicativo:
 
 - Android API 36 e `minSdk 24`;
 - catálogo embarcado e funcionamento sem depender de catálogo remoto;
@@ -50,22 +55,17 @@ A candidata atual recompõe a base técnica do aplicativo:
 Esses itens deixam de ser ideias abertas. Eles continuam sujeitos à validação
 de regressão em aparelhos físicos e ao acompanhamento após a publicação.
 
-## Próxima versão — alvo provisório 3.3.51
-
-O número só será confirmado ao preparar o artefato. O `versionCode` deverá ser
-sempre maior que qualquer pacote já carregado no Google Play.
-
-### BUG-001 — Tela preta ao voltar de uma música no tablet
+### BUG-001 — Fechamento ao voltar do detalhe de uma música
 
 - tipo: bug;
 - prioridade: `P1`;
-- estado: `Em desenvolvimento`;
-- origem: teste em tablet físico;
-- sintoma: em algumas tentativas, ao voltar para a lista de músicas, a tela
-  fica preta e o aplicativo deixa de responder;
+- estado: `Validado`;
+- origem: relatos de travamento ao voltar para a lista, reproduzidos em
+  telefone e emulador;
 - implementação atual: proteção de ciclo de vida da tela e do player adicionada
   ao retorno da música; teste automatizado focado aprovado;
-- pendência: repetir o fluxo corrigido no E19 e em um telefone ou AVD;
+- validação: retornos sem crash no Galaxy Tab A11, nos AVDs de telefone
+  e tablet com o fix isolado e no AVD com os APKs gerados do AAB final;
 - aceite:
   - identificar e registrar a causa;
   - repetir abertura e retorno de músicas sem tela preta, crash ou ANR;
@@ -80,7 +80,9 @@ sempre maior que qualquer pacote já carregado no Google Play.
 - estado: `Em desenvolvimento`;
 - implementação atual: indicadores de áudio, letra, cifra e link integrados às
   listas e ao catálogo lateral; teste automatizado focado aprovado;
-- pendência: validação visual e de acessibilidade em telefone e tablet;
+- validação: indicadores com rótulos e miniaturas completas no catálogo
+  lateral do tablet e no AVD; verificação de acessibilidade em telefone
+  fica na matriz de regressão;
 - mostrar, sem abrir a música, quais conteúdos estão disponíveis;
 - prever indicadores para áudio, letra, cifra e link, sem exibir um recurso que
   não exista naquele item;
@@ -94,8 +96,8 @@ sempre maior que qualquer pacote já carregado no Google Play.
 - estado: `Em desenvolvimento`;
 - implementação atual: rotação liberada, breakpoint adaptativo em `700 dp`,
   navegação lateral em telas largas e composição mestre–detalhe na música;
-- pendência: validar navegação, rotação e reprodução no E19 e em um telefone ou
-  AVD antes de considerar a melhoria validada;
+- validação: navegação, busca, mídia e margem do miniplayer em paisagem no
+  Galaxy Tab A11 e no AVD; a matriz completa em telefone e tablet segue aberta;
 - liberar retrato e paisagem, preservando o estado da navegação e da música
   durante a rotação;
 - em telas grandes, usar composição mestre–detalhe: catálogo ou navegação na
@@ -107,41 +109,36 @@ sempre maior que qualquer pacote já carregado no Google Play.
     ponto de navegação;
   - abrir, tocar e voltar entre músicas no layout lateral;
   - manter letra, cifra, áudio e ações acessíveis nas duas orientações;
-  - validar no E19 e em pelo menos um telefone ou AVD.
+  - validar em tablet físico e em pelo menos um telefone ou AVD.
 
-### BRAND-001 — Splash mínimo da CrânIA
+### BRAND-001 — Tela de abertura com o logo da CrânIA
 
 - tipo: identidade visual;
 - prioridade: `P2`;
-- estado: `Em desenvolvimento`;
-- usar fundo branco em toda a tela e somente o livro aberto isolado da parte
-  inferior do logo aprovado da CrânIA;
-- não exibir caveira, cérebro, cabos, texto, sombra ou outros elementos do
-  logo completo;
-- reutilizar o mesmo ativo, com transparência e margens seguras, no splash
-  nativo e no carregamento inicial do React Native;
-- não recriar uma espera artificial: o splash dura somente o tempo real de
-  inicialização;
-- validar proporção e recorte em telefone e tablet, em retrato e paisagem.
+- estado: `Validado` no AVD de tablet;
+- implementação: a arte sazonal com árvore de Natal, Feliz 2027 e CrânIA
+  aparece somente na abertura sobre fundo preto. O Android usa o mesmo PNG
+  na abertura nativa e na transição ampliada;
+- manutenção: substituir `src/assets/loading/abertura.png` e conferir o
+  recorte no início a frio. O ícone do aplicativo usa os ativos separados
+  do livro aberto com folha verde e sol nascente.
 
 ### BRAND-002 — Atualizar a tela Sobre
 
 - tipo: conteúdo e identidade;
 - prioridade: `P2`;
-- estado: `Em desenvolvimento`;
-- implementação atual: tela identifica CrânIA EcoSystem, Fábio Souza,
-  versão instalada e site oficial clicável; o contato permanece sem expor
-  o e-mail na interface, os créditos históricos foram preservados e a tela
-  agora usa layout responsivo, cartões legíveis e ações acessíveis de 48 dp;
-- pendência: validar leitura, link e acessibilidade em telefone e tablet;
-- apresentar “Redesenvolvido por CrânIA EcoSystem”;
-- apresentar “Mantido por Fábio Souza”;
-- mostrar a versão instalada do aplicativo;
-- tornar `https://crania.ia.br` clicável;
-- não exibir o e-mail pessoal nessa tela; contato e privacidade continuam nos
-  canais próprios da ficha do aplicativo e da política pública;
-- preservar créditos históricos sem confundi-los com suporte ou manutenção
-  atuais.
+- estado: `Validado` em tablet e AVD;
+- a página **Mais** tem seis ações, sem subtítulos: história do app, Mentoria
+  em Inteligência Artificial, Libertária em Código, compartilhamento, Termos
+  de Uso e Política de Privacidade;
+- a história abre no canal O Conhecimento Liberta. Os termos e a política
+  descrevem o uso atual do aplicativo e preservam o contato e os créditos
+  históricos.
+
+## Próxima versão — alvo provisório 3.3.51
+
+Confirme o número ao preparar o próximo AAB. O `versionCode` deve superar
+todos os códigos já carregados no Google Play.
 
 ### QA-001 — Matriz curta de regressão por versão
 
@@ -185,16 +182,10 @@ sempre maior que qualquer pacote já carregado no Google Play.
 
 ### Ordem proposta para o ciclo
 
-1. reproduzir, diagnosticar e corrigir `BUG-001`;
-2. executar a regressão mínima de navegação em telefone e tablet;
-3. implementar `UX-001`, com indicadores do conteúdo de cada música;
-4. implementar `UX-002`, com rotação e composição mestre–detalhe em tablets;
-5. implementar `BRAND-001` e `BRAND-002` com os ativos aprovados;
-6. revisar os textos visíveis conforme `LEGAL-001`, sem alterar créditos de
-   autoria de músicas;
-7. executar os gates locais, gerar APK e validar em aparelho físico;
-8. gerar AAB, publicar primeiro em teste interno e acompanhar estabilidade;
-9. atualizar este roadmap e as notas da versão com o resultado real.
+1. confirmar o resultado da revisão e acompanhar estabilidade da 3.3.50;
+2. completar a matriz de regressão em telefone e tablet;
+3. priorizar os bugs observados e planejar as mudanças aprovadas;
+4. validar o próximo AAB em teste interno antes de promover para produção.
 
 Se surgir um novo bug durante o ciclo, ele volta ao início da fila para
 triagem antes da continuidade das funcionalidades.

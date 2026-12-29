@@ -3,7 +3,7 @@ import styled from "styled-components/native";
 export const Container = styled.View`
     flex: 1;
     width: 100%;
-    align-items: center;
+    align-items: stretch;
     padding-top: 5px;
 `;
 
@@ -16,6 +16,7 @@ export const Wrapper = styled.View`
 `;
 
 export const List = styled.View`
+    width: 100%;
     padding: 15px;
     margin-vertical: 4px;
     background-color: ${props => props.theme.colors.card};
@@ -29,7 +30,8 @@ export const List = styled.View`
 `;
 
 export const InfoMusic = styled.View`
-    width:  ${props => props.width - 90 + 'px'};
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: row;
     justify-content: space-between;

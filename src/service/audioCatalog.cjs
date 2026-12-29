@@ -1,4 +1,4 @@
-const AUDIO_CDN_BASE_URL = 'https://novacancao.azureedge.net/';
+const AUDIO_BASE_URL = 'https://novacancao.azurewebsites.net/';
 
 function normalizeAudioPath(value) {
     if (typeof value !== 'string' || value !== value.trim()) {
@@ -32,7 +32,7 @@ function resolveAudioUrl(value) {
     const path = normalizeAudioPath(value);
     const encodedPath = path.split('/').map(encodeURIComponent).join('/');
 
-    return `${AUDIO_CDN_BASE_URL}${encodedPath}`;
+    return `${AUDIO_BASE_URL}${encodedPath}`;
 }
 
 function hashAudioPath(value) {
@@ -57,7 +57,7 @@ function getAudioCacheFileName(value) {
 }
 
 module.exports = {
-    AUDIO_CDN_BASE_URL,
+    AUDIO_BASE_URL,
     getAudioCacheFileName,
     normalizeAudioPath,
     resolveAudioUrl,

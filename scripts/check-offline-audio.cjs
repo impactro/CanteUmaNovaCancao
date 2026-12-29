@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {
-    AUDIO_CDN_BASE_URL,
+    AUDIO_BASE_URL,
     getAudioCacheFileName,
     normalizeAudioPath,
     resolveAudioUrl,
@@ -15,6 +15,7 @@ const packageJson = JSON.parse(read('package.json'));
 const appJson = JSON.parse(read('app.json'));
 
 assert.equal(catalog.length, 199, 'O catálogo embutido deve manter 199 músicas');
+assert.equal(AUDIO_BASE_URL, 'https://novacancao.azurewebsites.net/');
 
 const numbers = new Set();
 const audioPaths = [];
@@ -31,14 +32,14 @@ for (const track of catalog) {
         const normalized = normalizeAudioPath(track.music.audio);
         const resolved = resolveAudioUrl(normalized);
 
-        assert.equal(resolved.startsWith(AUDIO_CDN_BASE_URL), true);
+        assert.equal(resolved.startsWith(AUDIO_BASE_URL), true);
         assert.equal(/^https?:\/\//u.test(normalized), false);
         assert.equal(normalized.includes('\\'), false);
         audioPaths.push(normalized);
     }
 }
 
-assert.equal(audioPaths.length, 154, 'Apenas as 154 referências CDN válidas devem permanecer');
+assert.equal(audioPaths.length, 154, 'O catálogo deve manter 154 referências de áudio');
 assert.equal(
     catalog.filter(track => !track.music.audio).length,
     45,
@@ -62,6 +63,7 @@ const invalidAudioPaths = [
     {},
     'http://www.impactro.com.br/a.mp3',
     'https://novacancao.azureedge.net/audio/a.mp3',
+    'https://novacancao.azurewebsites.net/audio/a.mp3',
     '//evil.example/a.mp3',
     '/audio/a.mp3',
     'audio\\a.mp3',
@@ -158,5 +160,5 @@ assert.equal(/text-decoration:\s*underline/iu.test(legalStyleSource), false);
 
 console.log(
     `Offline/audio checks passed: ${catalog.length} músicas, ` +
-    `${audioPaths.length} áudios CDN, ${uniqueCacheFiles.size} arquivos de cache possíveis.`
+    `${audioPaths.length} referências de áudio, ${uniqueCacheFiles.size} arquivos de cache possíveis.`
 );

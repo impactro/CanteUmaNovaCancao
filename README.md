@@ -17,6 +17,20 @@ projeto versionado.
 - prioridade operacional: Android; compatibilidade básica com iOS é preservada;
 - o app usa development build, não Expo Go, para validar integrações nativas.
 
+### Melhorias da versão 3.3.50
+
+- Corrige o fechamento ao voltar do detalhe de uma canção e restaura a
+  reprodução e o download pela origem atual no Azure.
+- Ajusta listas e controles de mídia em telas largas e na orientação paisagem.
+- Renova o ícone com o livro aberto, a folha verde e o sol nascente. A arte
+  sazonal aparece durante a abertura.
+- Simplifica a página **Mais** e atualiza Termos de Uso e Política de
+  Privacidade.
+
+O [histórico de builds](BUILD-HISTORY.md) registra as validações e os
+aprendizados do ciclo. O [roadmap](ROADMAP.md) registra o estado da publicação
+e as pendências da próxima versão.
+
 ## Responsabilidade e projeto
 
 - proprietário e mantenedor atual: **Fábio Souza**;
@@ -81,6 +95,26 @@ npm run build:android-local:aab
 
 O APK é destinado a testes. A publicação na Play Store usa AAB e deve preservar
 a chave de assinatura histórica, o package name e um `versionCode` monotônico.
+O [roteiro de publicação Android](docs/publicacao-android.md) reúne as
+verificações do app e as etapas da Play Console.
+
+### Trocar a arte de abertura
+
+Substitua [abertura.png](src/assets/loading/abertura.png) pela arte da próxima
+versão, mantendo o nome do arquivo. Use um PNG RGBA com o desenho principal
+centralizado e margem para a máscara do Android. Uma imagem de 1024 × 1024 px
+funciona bem para a largura padrão.
+
+Quando a arte pedir outra cor de fundo, ajuste `backgroundColor` na entrada
+do plugin `expo-splash-screen` em [app.json](app.json). A largura do desenho
+é controlada por `imageWidth`, atualmente 190 dp. Rode
+`npm run test:splash-branding` e gere um novo APK para conferir um início a
+frio no telefone e no tablet. A arte de abertura é empacotada no Android
+durante o build.
+
+O Android reaproveita o mesmo recurso na abertura em tela cheia, antes de
+mostrar o catálogo. Quando trocar a cor da abertura, ajuste também `backgroundColor` em
+[LoaderScreenStyle.js](src/style/LoaderScreenStyle.js).
 
 ## Gate local e CI
 

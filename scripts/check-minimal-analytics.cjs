@@ -171,7 +171,7 @@ const legalSource =
 for (const requiredLegalText of [
     'Google Analytics for Firebase',
     'telas abertas',
-    'músicas reproduzidas',
+    'faixas reproduzidas',
     'não são vendidos',
     'localização aproximada derivada da rede',
 ]) {

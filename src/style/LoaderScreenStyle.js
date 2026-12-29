@@ -1,14 +1,14 @@
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-    container: {
+    frame: {
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#000000',
+        overflow: 'hidden',
     },
     image: {
-        width: '72%',
-        height: '42%',
+        transform: [{ scale: 1.6 }],
     },
 });

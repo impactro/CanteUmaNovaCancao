@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Image, TouchableOpacity, useWindowDimensions, View, VirtualizedList } from 'react-native';
+import { Image, TouchableOpacity, View, VirtualizedList } from 'react-native';
 import { Container, InfoMusic, List, Wrapper } from '../../style/LyricsStyle';
 import { Author, Kids, Title } from '../../../style';
 import Filter from '../../components/Filter';
@@ -20,7 +20,6 @@ const FILTERS = [
 ];
 
 export default function Lyrics({ navigation }) {
-    const { width } = useWindowDimensions();
     const {
         allMusics,
         refreshing,
@@ -28,7 +27,6 @@ export default function Lyrics({ navigation }) {
         getMusics,
     } = useContext(MusicContext);
 
-    const widthScreen = Math.max(width - 10, 0);
     const listRef = useRef(null);
 
     const [newOrder, setNewOrder] = useState('all');
@@ -152,7 +150,7 @@ export default function Lyrics({ navigation }) {
                         source={data[item.album]}
                         style={{ width: 45, height: 45, borderRadius: 8, marginRight: 10 }}
                     />
-                    <InfoMusic width={widthScreen}>
+                    <InfoMusic>
                         <View style={{ flex: 1, minWidth: 0, paddingRight: 8 }}>
                             <Title numberOfLines={1}>{formatNameMusic(item)}</Title>
                             <Author numberOfLines={1}>{item.author}</Author>

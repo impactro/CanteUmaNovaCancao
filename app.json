@@ -5,15 +5,10 @@
     "version": "3.3.50",
     "newArchEnabled": true,
     "orientation": "default",
-    "icon": "./src/assets/cunc.png",
+    "icon": "./src/assets/launcher-songbook.png",
     "backgroundColor": "#FFFFFF",
     "runtimeVersion": {
       "policy": "sdkVersion"
-    },
-    "splash": {
-      "image": "./src/assets/crania_book_splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#FFFFFF"
     },
     "updates": {
       "fallbackToCacheTimeout": 0,
@@ -47,7 +42,8 @@
       ],
       "userInterfaceStyle": "automatic",
       "adaptiveIcon": {
-        "foregroundImage": "./src/assets/cunc.png"
+        "foregroundImage": "./src/assets/launcher-songbook-adaptive.png",
+        "backgroundColor": "#021C78"
       }
     },
     "extra": {
@@ -56,6 +52,15 @@
       }
     },
     "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./src/assets/loading/abertura.png",
+          "imageWidth": 190,
+          "resizeMode": "contain",
+          "backgroundColor": "#000000"
+        }
+      ],
       [
         "expo-build-properties",
         {

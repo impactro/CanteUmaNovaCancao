@@ -208,7 +208,7 @@ function AboutScreenStack({ route }) {
                 component={PrivacyPolicy}
                 options={
                     {
-                        title: 'Políticas de Privacidade',
+                        title: 'Política de Privacidade',
                         headerBackTitleVisible: false,
                         headerTitleAlign: 'center',
                         presentation: 'modal',
